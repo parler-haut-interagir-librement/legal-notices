@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=68ea729131b4c93a02418c29fa0f22b98289dae6e8fa3f4bc84c0f7206908500 -->
+<!-- phil-dev source-sha256=53856926225e1702c41ea8a570e416b200f3cde7395bdb076e9305ae333cfdcd -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,25 @@ Tous les changements notables de `phil/legal-notices` sont consignés dans ce fi
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.2.0-alpha - 2026-12-11
 
-La prochaine version est la 0.1.1-alpha.
+### Ajouté
+
+- `BackupRotation` : la rotation des sauvegardes d'un site (les dernières sauvegardes, la plus récente de chacun des
+  derniers jours, semaines et mois, prises chaque `interval`, `P1D`) et la plus longue durée de garde d'une sauvegarde,
+  en durée ISO 8601 : chaque règle garde ses sauvegardes à au plus une période d'écart, la sienne ou l'intervalle quand
+  les sauvegardes sont plus rares, et la règle la plus longue donne la durée, une borne supérieure. `retention()` donne
+  la ligne de la politique de confidentialité : fixe, ou sans échéance fixée quand la rotation ne retire aucune
+  sauvegarde. Voir [Sauvegardes](doc/fr/reference.md#sauvegardes).
+- `ChainedRetentionDurations` : les durées de plusieurs `RetentionDurations`, source après source, deux durées du même
+  identifiant refusées avec la raison `duplicate_retention`.
+
+### Modifié
+
+- L'alias de la branche `main` est `0.2.x-dev`, la version mineure qu'ouvrent ces changements, pour que les paquets
+  qui exigent la 0.2 s'installent à côté de la branche principale.
+
+## 0.1.1-alpha - 2026-12-08
 
 ### Sécurité
 
