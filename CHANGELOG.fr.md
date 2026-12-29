@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=f1e3520ccf4c796cf485ee72a1554441c2b33de2c5db70dc9c62656a28555085 -->
+<!-- phil-dev source-sha256=3da9872441d5ab785a5b35c1f14145463f3dfaaa1372346958bfbb95bac7676f -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,14 @@
 Tous les changements notables de `phil/legal-notices` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.2-alpha - 2026-12-29
+
+### Corrigé
+
+- Une locale écrite avec un trait d'union, comme `fr-CA`, était cherchée telle quelle : les durées sortaient en anglais,
+  et les corps, les résumés, les libellés et les catégories de consentement dans la langue de repli. `Locales::find()` et
+  `Locales::language()` lisent maintenant `-` comme `_`, comme le fait `Locales::check()`.
 
 ## 0.2.1-alpha - 2026-12-16
 
