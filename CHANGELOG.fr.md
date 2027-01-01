@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=3da9872441d5ab785a5b35c1f14145463f3dfaaa1372346958bfbb95bac7676f -->
+<!-- phil-dev source-sha256=eb43f5ccf9afbcfd06b31f28d362f779f9db2681e112ec5c8a5e3750aea99ef7 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,28 @@
 Tous les changements notables de `phil/legal-notices` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2027-01-01
+
+Gardez une seule écriture par locale dans les textes d'une application, `fr_CA` ou `fr-CA` : une version, un libellé de
+durée ou une catégorie de consentement qui a les deux est maintenant refusé.
+
+### Ajouté
+
+- Une version garde les valeurs de sa publication : `values`, dernier argument de `LegalDocumentVersion`, remplace celles
+  d'aujourd'hui dans son texte. `LegalNotices::frozen()` donne une version où sont écrites les valeurs d'aujourd'hui,
+  `unfrozen()` liste les versions remplacées ou retirées qui les montrent encore, `LegalDocumentVersion::withValues()`
+  les change, et `DocumentHistory::isPast()` reconnaît une version remplacée ou retirée.
+- La locale d'un texte montré : `bodyLocale()` et `summaryLocale()` d'une version, `bodyLocale()` de `LegalNotices`,
+  `labelLocale()` et `descriptionLocale()` d'une catégorie de consentement, `Locales::pickLocale()`, et
+  `Locales::covers()`, qui dit si un texte est dans la langue demandée.
+
+### Corrigé
+
+- Un texte donné deux fois pour une locale, en `fr-CA` et en `fr_CA`, est refusé avec la raison `duplicate_locale` ; le
+  dernier remplaçait l'autre sans rien dire.
+- Les valeurs mises dans un corps montré dans une autre langue que celle demandée sont dans la langue de ce corps : une
+  politique anglaise sur une page française disait « 2 ans ».
 
 ## 0.2.2-alpha - 2026-12-29
 
